@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحان النهائي - الانجليزي الوظيفي | الأول الثانوي - مدرسة الحسينية الثانوية للبنين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --secondary: #0f172a;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --danger: #b91c1c;
+            --danger-hover: #991b1b;
+            --danger-bg: #fee2e2;
+            --accent-bg: #eff6ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        input {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #f1f5f9 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .en-text {
+            font-family: 'Poppins', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+
+        /* تنسيق الكلمات المستهدفة: خط عريض وتحته خط */
+        .target-word {
+            font-weight: 800;
+            text-decoration: underline;
+            text-decoration-thickness: 2.5px;
+            text-underline-offset: 4px;
+            color: #0f172a;
+            background-color: #fef08a;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        .blank-slot {
+            display: inline-block;
+            min-width: 110px;
+            font-weight: 800;
+            color: #1d4ed8;
+            border-bottom: 2.5px dashed #1d4ed8;
+            padding: 0 6px;
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 840px;
+            background: var(--card-bg);
+            border-radius: 22px;
+            box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .header-banner {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            padding: 26px 22px;
+            text-align: center;
+        }
+
+        .school-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 5px 16px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header-banner h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .header-banner p {
+            font-size: 1.02rem;
+            opacity: 0.96;
+        }
+
+        .meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .meta-chip {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .content-box {
+            padding: 28px 24px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .info-card {
+            background: var(--accent-bg);
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 11px 13px;
+            text-align: center;
+            font-weight: 700;
+            color: #1e3a8a;
+            font-size: 0.92rem;
+        }
+
+        .rules-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-right: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 18px 0;
+            line-height: 1.75;
+            font-size: 0.95rem;
+        }
+
+        .rules-box h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .rules-box ul {
+            padding-right: 20px;
+        }
+
+        .form-group {
+            margin: 20px 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-size: 1.05rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-family: 'Tajawal', sans-serif;
+            background: #f8fafc;
+            color: var(--secondary);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background: #166534;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-hover);
+        }
+
+        .btn-teacher {
+            background: #f8fafc;
+            color: var(--secondary);
+            border: 1.5px solid #cbd5e1;
+            width: 100%;
+            margin-top: 14px;
+            font-size: 0.98rem;
+        }
+
+        .btn-teacher:hover {
+            background: #e2e8f0;
+        }
+
+        .exam-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .student-pill {
+            background: var(--accent-bg);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .counter-pill {
+            background: #f1f5f9;
+            color: var(--secondary);
+            padding: 6px 14px;
+            border-radius: 9px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .context-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-right: 4px solid #f59e0b;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            color: #78350f;
+            line-height: 1.65;
+        }
+
+        .context-label {
+            display: block;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #b45309;
+            margin-bottom: 5px;
+        }
+
+        .question-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            font-size: 1.16rem;
+            font-weight: 600;
+            line-height: 1.85;
+            color: var(--secondary);
+        }
+
+        .options-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 15px 18px;
+            background: #ffffff;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Poppins', 'Tajawal', sans-serif;
+            font-size: 1.04rem;
+            font-weight: 500;
+            color: var(--text-main);
+            direction: ltr;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover {
+            border-color: #93c5fd;
+            background: #f8fafc;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: var(--accent-bg);
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+
+        .option-code {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .option-btn.selected .option-code {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .nav-row {
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+        }
+
+        .nav-row .btn {
+            flex: 1;
+        }
+
+        .result-banner {
+            text-align: center;
+            padding: 26px 20px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 2px solid #86efac;
+            margin-bottom: 24px;
+        }
+
+        .result-banner.low {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-color: #fca5a5;
+        }
+
+        .score-big {
+            font-size: 2.7rem;
+            font-weight: 800;
+            color: var(--success);
+            margin: 10px 0;
+        }
+
+        .result-banner.low .score-big {
+            color: var(--danger);
+        }
+
+        .review-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-bottom: 12px;
+        }
+
+        .review-card.ok {
+            border-right: 5px solid var(--success);
+        }
+
+        .review-card.bad {
+            border-right: 5px solid var(--danger);
+        }
+
+        .teacher-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.94rem;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: #f1f5f9;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .badge-ok {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .badge-cheat {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 9999;
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 430px;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+        }
+
+        @media (max-width: 600px) {
+            .header-banner h1 { font-size: 1.35rem; }
+            .content-box { padding: 20px 15px; }
+            .question-card { font-size: 1.04rem; padding: 15px; }
+            .option-btn { font-size: 0.95rem; padding: 13px 14px; }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="container">
+    <div class="header-banner">
+        <div class="school-badge">🏫 مدرسة الحسينية الثانوية للبنين</div>
+        <h1>الامتحان النهائي - الانجليزي الوظيفي</h1>
+        <p>الصف الأول الثانوي | إعداد المعلم: محمد تيسير الخرشة</p>
+        <div class="meta-strip">
+            <span class="meta-chip">العلامة الكلية: 40</span>
+            <span class="meta-chip">30 سؤالاً (15 كلمات + 15 قواعد)</span>
+            <span class="meta-chip">التصحيح تلقائياً من 40</span>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <!-- شاشة البداية -->
+        <div id="screen-welcome" class="screen active">
+            <h2 style="text-align: center; color: var(--secondary); margin-bottom: 6px;">أهلاً بك عزيزي الطالب</h2>
+            <p style="text-align: center; color: var(--text-muted); font-weight: 600;">
+                الامتحان النهائي — مبحث الانجليزي الوظيفي — الصف الأول الثانوي
+            </p>
+
+            <div class="welcome-grid">
+                <div class="info-card">🏫 مدرسة الحسينية الثانوية للبنين</div>
+                <div class="info-card">📘 الانجليزي الوظيفي - الأول الثانوي</div>
+                <div class="info-card">👨‍🏫 المعلم: محمد تيسير الخرشة</div>
+                <div class="info-card">📝 العلامة: 40 (30 سؤالاً)</div>
+            </div>
+
+            <div class="rules-box">
+                <h3>📌 تعليمات الامتحان ونظام المراقبة:</h3>
+                <ul>
+                    <li>إدخال <strong>اسم الطالب</strong> شرط أساسي لبدء الامتحان.</li>
+                    <li>يُعاد ترتيب الأسئلة عشوائياً في كل محاولة، ويمكنك التنقل بين الأسئلة بحرية دون إلزامية حل السؤال قبل الانتقال لغيره.</li>
+                    <li><strong>نظام منع الغش:</strong> يُمنع نسخ النصوص أو مغادرة شاشة الامتحان. عند الخروج من الصفحة يظهر <strong>تحذير أول</strong>، وفي المرة الثانية <strong>يُنهى الامتحان تلقائياً</strong> وتُرسل نتيجتك.</li>
+                </ul>
+            </div>
+
+            <div class="form-group">
+                <label for="student-name-input">اسم الطالب:</label>
+                <input type="text" id="student-name-input" class="input-field" placeholder="اكتب اسمك هنا للبدء..." autocomplete="off">
+                <div id="name-error" class="error-msg">⚠️ يرجى كتابة اسم الطالب أولاً للدخول إلى الامتحان.</div>
+            </div>
+
+            <button type="button" id="btn-start-exam" class="btn btn-primary">🚀 دخول وبدء الامتحان النهائي</button>
+            <button type="button" id="btn-open-teacher" class="btn btn-teacher">🔐 لوحة المعلم (نتائج الطلاب)</button>
+        </div>
+
+        <!-- شاشة الامتحان -->
+        <div id="screen-exam" class="screen">
+            <div class="exam-top">
+                <div id="student-display" class="student-pill">الطالب: ---</div>
+                <div id="question-counter" class="counter-pill">السؤال 1 من 30</div>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div id="context-box" class="context-box" style="display: none;">
+                <span class="context-label">📖 نص / قاعدة مساعدة للإجابة:</span>
+                <div id="context-text" class="en-text"></div>
+            </div>
+
+            <div id="question-card" class="question-card en-text"></div>
+            <div id="options-list" class="options-list"></div>
+
+            <div class="nav-row">
+                <button type="button" id="btn-prev" class="btn btn-secondary">⬅️ السابق</button>
+                <button type="button" id="btn-next" class="btn btn-primary">التالي ➡️</button>
+                <button type="button" id="btn-finish" class="btn btn-success" style="display: none;">✅ إنهاء وتسليم الامتحان</button>
+            </div>
+        </div>
+
+        <!-- شاشة النتيجة -->
+        <div id="screen-result" class="screen">
+            <div id="result-banner" class="result-banner">
+                <h2 id="result-heading">تم تسليم الامتحان النهائي</h2>
+                <p id="result-student" style="font-weight: 700; margin-top: 6px;"></p>
+                <div id="result-score" class="score-big">0 / 40</div>
+                <p id="sync-msg" style="font-size: 0.92rem; color: var(--text-muted);">جاري المزامنة مع قاعدة البيانات...</p>
+            </div>
+
+            <h3 style="margin-bottom: 14px; color: var(--secondary);">📋 مراجعة النتيجة والإجابات الصحيحة:</h3>
+            <div id="review-list"></div>
+
+            <button type="button" onclick="location.reload()" class="btn btn-primary" style="margin-top: 18px;">🏠 العودة إلى شاشة البداية</button>
+        </div>
+
+        <!-- شاشة لوحة المعلم -->
+        <div id="screen-teacher" class="screen">
+            <div class="teacher-top">
+                <div>
+                    <h2 style="color: var(--secondary);">📊 لوحة المعلم - نتائج الطلاب</h2>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">مدرسة الحسينية الثانوية للبنين | الامتحان النهائي - الانجليزي الوظيفي</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" id="btn-export" class="btn btn-success" style="padding: 10px 16px; font-size: 0.9rem;">📥 تصدير Excel</button>
+                    <button type="button" id="btn-clear-results" class="btn btn-danger" style="padding: 10px 16px; font-size: 0.9rem;">🗑️ مسح المحتوى</button>
+                    <button type="button" id="btn-teacher-back" class="btn btn-secondary" style="padding: 10px 16px; font-size: 0.9rem;">رجوع</button>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin: 10px 0 14px 0;">
+                <input type="text" id="teacher-search" class="input-field" placeholder="🔍 ابحث باسم الطالب..." style="padding: 10px 14px; font-size: 0.95rem;">
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>اسم الطالب</th>
+                            <th>العلامة (من 40)</th>
+                            <th>الحالة</th>
+                            <th>وقت التسليم</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-tbody">
+                        <tr><td colspan="6" style="text-align: center;">جاري تحميل النتائج...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة رمز المعلم -->
+<div id="teacher-modal" class="modal-backdrop">
+    <div class="modal-box">
+        <h3 style="color: var(--secondary); margin-bottom: 8px;">🔐 دخول لوحة المعلم</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px;">أدخل الرمز السري الخاص بالمعلم محمد تيسير الخرشة</p>
+        <input type="password" id="teacher-code-input" class="input-field" placeholder="أدخل الرمز السري..." style="text-align: center; direction: ltr;">
+        <div id="code-error" class="error-msg" style="margin-bottom: 10px;">❌ الرمز السري غير صحيح!</div>
+        <div style="display: flex; gap: 10px; margin-top: 14px;">
+            <button type="button" id="btn-code-ok" class="btn btn-primary" style="flex: 1;">دخول</button>
+            <button type="button" id="btn-code-cancel" class="btn btn-secondary" style="flex: 1;">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة تحذير الغش -->
+<div id="cheat-modal" class="modal-backdrop">
+    <div class="modal-box" style="border-top: 6px solid var(--danger);">
+        <h3 style="color: var(--danger); margin-bottom: 10px;">🚨 تحذير أمني (نظام منع الغش)</h3>
+        <p style="line-height: 1.7; font-weight: 600; margin-bottom: 16px;">
+            تم رصد مغادرة صفحة الامتحان أو تبديل النافذة.<br>
+            هذا هو <strong>التحذير الأول</strong>، وفي حال تكرار ذلك سيتم إنهاء الامتحان تلقائياً واعتماد علامتك.
+        </p>
+        <button type="button" id="btn-cheat-ok" class="btn btn-primary" style="background: var(--danger);">العودة إلى الامتحان</button>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<script>
+    // =========================================================================
+    // 1. إعدادات Firebase Realtime Database
+    // =========================================================================
+    const firebaseConfig = {
+        apiKey: "AIzaSyDummyKeyReplaceWithYours",
+        authDomain: "your-project-id.firebaseapp.com",
+        databaseURL: "https://your-project-id-default-rtdb.firebaseio.com",
+        projectId: "your-project-id",
+        storageBucket: "your-project-id.appspot.com",
+        messagingSenderId: "123456789",
+        appId: "1:123456789:web:abcdef123456"
+    };
+
+    let db = null;
+    let firebaseEnabled = false;
+
+    try {
+        if (!firebaseConfig.databaseURL.includes("your-project-id")) {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.database();
+            firebaseEnabled = true;
+        }
+    } catch (e) {
+        console.error("Firebase initialization failed:", e);
+    }
+
+    // =========================================================================
+    // 2. بنك الأسئلة (30 سؤالاً: 15 كلمات + 15 قواعد = 40 علامة)
+    // =========================================================================
+    const questionsBank = [
+        // --- 15 سؤال كلمات (الفراغ = الكلمة المستهدفة من الملف) ---
+        {
+            type: "vocab",
+            context: "Match the target word to: rules / courses of action.",
+            question: "Clear <span class='blank-slot'>______</span> must be followed so everyone knows what to do.",
+            options: ["procedures", "hazards", "sick days", "good name"],
+            answer: "procedures"
+        },
+        {
+            type: "vocab",
+            context: "Match the target word to: dangerous situations.",
+            question: "Workers must report any <span class='blank-slot'>______</span> in the workplace immediately.",
+            options: ["hazards", "procedures", "sick days", "good name"],
+            answer: "hazards"
+        },
+        {
+            type: "vocab",
+            context: "Match the target word to: time off work because of illness.",
+            question: "Employees who are unwell can take <span class='blank-slot'>______</span> according to company policy.",
+            options: ["sick days", "good name", "procedures", "hazards"],
+            answer: "sick days"
+        },
+        {
+            type: "vocab",
+            context: "Match the target word to: an image / a reputation.",
+            question: "A safe and honest company protects its <span class='blank-slot'>______</span>.",
+            options: ["good name", "sick days", "procedures", "hazards"],
+            answer: "good name"
+        },
+        {
+            type: "vocab",
+            context: "Wearable technology product heading from the article.",
+            question: "Workers lifting heavy loads can get support from <span class='blank-slot'>______</span>.",
+            options: ["The exosuit", "The working environment", "procedures", "sick days"],
+            answer: "The exosuit"
+        },
+        {
+            type: "vocab",
+            context: "Wearable technology heading from the article.",
+            question: "Sensors can monitor air safety in <span class='blank-slot'>______</span>.",
+            options: ["The working environment", "The exosuit", "sick days", "good name"],
+            answer: "The working environment"
+        },
+        {
+            type: "vocab",
+            question: "Imad <span class='blank-slot'>______</span> and hurt himself because the aisle floor was wet.",
+            options: ["slipped", "tripped over", "prevent", "warn"],
+            answer: "slipped"
+        },
+        {
+            type: "vocab",
+            question: "Naji <span class='blank-slot'>______</span> a pallet because the warehouse was untidy.",
+            options: ["tripped over", "slipped", "prevent", "warn"],
+            answer: "tripped over"
+        },
+        {
+            type: "vocab",
+            question: "Companies have to do all they can to <span class='blank-slot'>______</span> even small accidents in the workplace.",
+            options: ["prevent", "warn", "slipped", "tripped over"],
+            answer: "prevent"
+        },
+        {
+            type: "vocab",
+            question: "If you notice smoke in the warehouse, you must <span class='blank-slot'>______</span> other employees.",
+            options: ["warn", "prevent", "slipped", "tripped over"],
+            answer: "warn"
+        },
+        // --- 5 جمل كلمات إضافية من الملف ---
+        {
+            type: "vocab",
+            context: "Match the target word to: a good thing.",
+            question: "Wearing safety gear has a clear <span class='blank-slot'>______</span> for every worker.",
+            options: ["benefit", "are responsible", "The body", "The position of objects"],
+            answer: "benefit"
+        },
+        {
+            type: "vocab",
+            context: "Match the target word to: have a duty.",
+            question: "Managers <span class='blank-slot'>______</span> for making sure safety rules are explained clearly.",
+            options: ["are responsible", "benefit", "The body", "The position of objects"],
+            answer: "are responsible"
+        },
+        {
+            type: "vocab",
+            context: "Wearable technology heading from the article.",
+            question: "Some wearable devices monitor vital signs on <span class='blank-slot'>______</span>.",
+            options: ["The body", "The position of objects", "benefit", "are responsible"],
+            answer: "The body"
+        },
+        {
+            type: "vocab",
+            context: "Wearable technology heading from the article.",
+            question: "Tracking sensors can detect <span class='blank-slot'>______</span> in a busy warehouse.",
+            options: ["The position of objects", "The body", "benefit", "are responsible"],
+            answer: "The position of objects"
+        },
+        {
+            type: "vocab",
+            question: "Regular fire training is one way to <span class='blank-slot'>______</span> that everyone follows the rules.",
+            options: ["ensure", "protect", "report", "check"],
+            answer: "ensure"
+        },
+
+        // --- 15 سؤال قواعد (الفراغ = الكلمة المستهدفة من الملف) ---
+        {
+            type: "grammar",
+            context: "Grammar Rule: Use 'must and have to' for something that is necessary.",
+            question: "We use <span class='blank-slot'>______</span> for verbs which say that something is necessary.",
+            options: ["must and have to", "should and shouldn't", "mustn't and can't", "don't have to and can"],
+            answer: "must and have to"
+        },
+        {
+            type: "grammar",
+            context: "Grammar Rule: Use 'should and shouldn't' for positive or negative recommendations.",
+            question: "We use <span class='blank-slot'>______</span> for verbs which give a positive or negative recommendation.",
+            options: ["should and shouldn't", "must and have to", "mustn't and can't", "don't have to and can"],
+            answer: "should and shouldn't"
+        },
+        {
+            type: "grammar",
+            context: "Grammar Rule: Use 'mustn't and can't' when there is an obligation not to do something.",
+            question: "If there is an obligation not to do something we use <span class='blank-slot'>______</span>.",
+            options: ["mustn't and can't", "don't have to and can", "must and have to", "should and shouldn't"],
+            answer: "mustn't and can't"
+        },
+        {
+            type: "grammar",
+            context: "Grammar Rule: Use 'don't have to and can' when there is no obligation (an option).",
+            question: "If there is no obligation to do something (but it is an option) we use <span class='blank-slot'>______</span>.",
+            options: ["don't have to and can", "mustn't and can't", "must and have to", "should and shouldn't"],
+            answer: "don't have to and can"
+        },
+        {
+            type: "grammar",
+            question: "You <span class='blank-slot'>______</span> drive a forklift if you don't have a forklift licence.",
+            options: ["can't", "don't have to", "can", "should"],
+            answer: "can't"
+        },
+        {
+            type: "grammar",
+            question: "You <span class='blank-slot'>______</span> use your mobile phone when you're driving a forklift.",
+            options: ["mustn't", "don't have to", "can", "should"],
+            answer: "mustn't"
+        },
+        {
+            type: "grammar",
+            question: "You <span class='blank-slot'>______</span> buy your PPE yourself because the company provides it.",
+            options: ["don't have to", "mustn't", "can't", "shouldn't"],
+            answer: "don't have to"
+        },
+        {
+            type: "grammar",
+            question: "If you aren't sure about safety rules, you <span class='blank-slot'>______</span> ask for some training.",
+            options: ["should", "mustn't", "can't", "don't have to"],
+            answer: "should"
+        },
+        {
+            type: "grammar",
+            question: "I'd like to come with you, but I <span class='blank-slot'>______</span> work until 6 pm today.",
+            options: ["have to", "can't", "shouldn't", "don't have to"],
+            answer: "have to"
+        },
+        {
+            type: "grammar",
+            question: "You <span class='blank-slot'>______</span> walk in the vehicle zone in the warehouse.",
+            options: ["mustn't", "don't have to", "can", "should"],
+            answer: "mustn't"
+        },
+        // --- 5 جمل قواعد إضافية من الملف ---
+        {
+            type: "grammar",
+            question: "All visitors to the warehouse <span class='blank-slot'>______</span> wear hard hats.",
+            options: ["have to", "mustn't", "shouldn't", "don't have to"],
+            answer: "have to"
+        },
+        {
+            type: "grammar",
+            question: "You <span class='blank-slot'>______</span> think you know everything just because you've worked here for years.",
+            options: ["shouldn't", "must", "have to", "can"],
+            answer: "shouldn't"
+        },
+        {
+            type: "grammar",
+            question: "We <span class='blank-slot'>______</span> work later tomorrow if we want to.",
+            options: ["can", "mustn't", "shouldn't", "can't"],
+            answer: "can"
+        },
+        {
+            type: "grammar",
+            question: "If you notice a safety hazard, you <span class='blank-slot'>______</span> report it to the H&S officer.",
+            options: ["must", "don't have to", "can't", "shouldn't"],
+            answer: "must"
+        },
+        {
+            type: "grammar",
+            question: "You <span class='blank-slot'>______</span> lift heavy boxes like that because it is very bad for your back.",
+            options: ["shouldn't", "have to", "can", "must"],
+            answer: "shouldn't"
+        }
+    ];
+
+    // =========================================================================
+    // 3. حالة الامتحان
+    // =========================================================================
+    let studentName = "";
+    let examQuestions = [];
+    let currentIndex = 0;
+    let answersMap = {};
+    let isExamRunning = false;
+    let isExamSubmitted = false;
+    let warningCount = 0;
+    let teacherRecords = [];
+
+    function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function switchScreen(id) {
+        document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function fillQuestionBlank(questionHtml, chosenOption) {
+        if (!chosenOption) return questionHtml;
+        return questionHtml.replace(
+            /<span class='blank-slot'>______<\/span>/,
+            `<span class='target-word'>${chosenOption}</span>`
+        );
+    }
+
+    // =========================================================================
+    // 4. تهيئة الأزرار وشاشة الدخول ولوحة المعلم
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        const nameInput = document.getElementById('student-name-input');
+        const nameError = document.getElementById('name-error');
+        const btnStart = document.getElementById('btn-start-exam');
+
+        const teacherModal = document.getElementById('teacher-modal');
+        const codeInput = document.getElementById('teacher-code-input');
+        const codeError = document.getElementById('code-error');
+
+        btnStart.addEventListener('click', () => {
+            const val = nameInput.value.trim();
+            if (!val) {
+                nameError.style.display = 'block';
+                nameInput.focus();
+                return;
+            }
+            nameError.style.display = 'none';
+            studentName = val;
+            beginExam();
+        });
+
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') btnStart.click();
+        });
+
+        document.getElementById('btn-open-teacher').addEventListener('click', () => {
+            codeInput.value = '';
+            codeError.style.display = 'none';
+            teacherModal.classList.add('show');
+            setTimeout(() => codeInput.focus(), 80);
+        });
+
+        document.getElementById('btn-code-cancel').addEventListener('click', () => {
+            teacherModal.classList.remove('show');
+        });
+
+        document.getElementById('btn-code-ok').addEventListener('click', () => {
+            if (codeInput.value === 'MK1978mk') {
+                teacherModal.classList.remove('show');
+                showTeacherDashboard();
+            } else {
+                codeError.style.display = 'block';
+                codeInput.focus();
+            }
+        });
+
+        codeInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('btn-code-ok').click();
+        });
+
+        document.getElementById('btn-teacher-back').addEventListener('click', () => {
+            switchScreen('screen-welcome');
+        });
+
+        document.getElementById('btn-clear-results').addEventListener('click', () => {
+            clearAllResults();
+        });
+
+        document.getElementById('btn-prev').addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+            }
+        });
+
+        document.getElementById('btn-next').addEventListener('click', () => {
+            if (currentIndex < examQuestions.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+            }
+        });
+
+        document.getElementById('btn-finish').addEventListener('click', () => {
+            const answered = Object.keys(answersMap).length;
+            if (answered < examQuestions.length) {
+                const ok = confirm(`أجبت على ${answered} من أصل ${examQuestions.length} سؤالاً. هل تريد تسليم الامتحان الآن؟`);
+                if (!ok) return;
+            }
+            submitExam(false);
+        });
+
+        document.getElementById('btn-cheat-ok').addEventListener('click', () => {
+            document.getElementById('cheat-modal').classList.remove('show');
+        });
+    });
+
+    // =========================================================================
+    // 5. تشغيل وعرض الأسئلة
+    // =========================================================================
+    function beginExam() {
+        examQuestions = shuffle(questionsBank).map(q => ({
+            ...q,
+            choices: shuffle(q.options)
+        }));
+        currentIndex = 0;
+        answersMap = {};
+        warningCount = 0;
+        isExamSubmitted = false;
+        isExamRunning = true;
+
+        document.getElementById('student-display').textContent = `الطالب: ${studentName}`;
+        switchScreen('screen-exam');
+        renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+        const q = examQuestions[currentIndex];
+        const total = examQuestions.length;
+
+        document.getElementById('question-counter').textContent = `السؤال ${currentIndex + 1} من ${total}`;
+        document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+        const ctxBox = document.getElementById('context-box');
+        if (q.context) {
+            ctxBox.style.display = 'block';
+            document.getElementById('context-text').innerHTML = q.context;
+        } else {
+            ctxBox.style.display = 'none';
+        }
+
+        const formattedQuestion = fillQuestionBlank(q.question, answersMap[currentIndex]);
+        document.getElementById('question-card').innerHTML = `${currentIndex + 1}. ${formattedQuestion}`;
+
+        const optionsList = document.getElementById('options-list');
+        optionsList.innerHTML = '';
+        const codes = ['A', 'B', 'C', 'D'];
+
+        q.choices.forEach((choice, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-btn';
+            if (answersMap[currentIndex] === choice) {
+                btn.classList.add('selected');
+            }
+            btn.innerHTML = `<span class="option-code">${codes[i]}</span><span>${choice}</span>`;
+            btn.addEventListener('click', () => {
+                answersMap[currentIndex] = choice;
+                renderCurrentQuestion();
+            });
+            optionsList.appendChild(btn);
+        });
+
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnFinish = document.getElementById('btn-finish');
+
+        btnPrev.disabled = currentIndex === 0;
+        btnPrev.style.opacity = currentIndex === 0 ? '0.5' : '1';
+
+        if (currentIndex === total - 1) {
+            btnNext.style.display = 'none';
+            btnFinish.style.display = 'inline-flex';
+        } else {
+            btnNext.style.display = 'inline-flex';
+            btnFinish.style.display = 'none';
+        }
+    }
+
+    // =========================================================================
+    // 6. نظام منع الغش
+    // =========================================================================
+    function triggerCheatAlert() {
+        if (!isExamRunning || isExamSubmitted) return;
+        warningCount++;
+        if (warningCount === 1) {
+            document.getElementById('cheat-modal').classList.add('show');
+        } else {
+            document.getElementById('cheat-modal').classList.remove('show');
+            submitExam(true);
+        }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) triggerCheatAlert();
+    });
+
+    window.addEventListener('blur', () => {
+        setTimeout(() => {
+            if (!document.hasFocus()) triggerCheatAlert();
+        }, 200);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (isExamRunning) {
+            if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'u', 's', 'p', 'a'].includes(e.key.toLowerCase())) {
+                e.preventDefault();
+            }
+            if (e.key === 'F12') e.preventDefault();
+        }
+    });
+
+    // =========================================================================
+    // 7. التصحيح وعرض النتيجة من 40 والمزامنة مع Firebase
+    // =========================================================================
+    function submitExam(autoEndedByCheat) {
+        if (isExamSubmitted) return;
+        isExamSubmitted = true;
+        isExamRunning = false;
+
+        let correct = 0;
+        const pointsEach = 40 / examQuestions.length;
+        const reviewList = document.getElementById('review-list');
+        reviewList.innerHTML = '';
+
+        examQuestions.forEach((q, idx) => {
+            const picked = answersMap[idx] || "لم يتم الإجابة";
+            const right = picked === q.answer;
+            if (right) correct++;
+
+            const completedSentence = fillQuestionBlank(q.question, q.answer);
+            const div = document.createElement('div');
+            div.className = `review-card ${right ? 'ok' : 'bad'}`;
+            div.innerHTML = `
+                <div class="en-text" style="font-weight: 700; margin-bottom: 6px;">Q${idx + 1}: ${completedSentence}</div>
+                <div style="font-size: 0.94rem; line-height: 1.6;">
+                    <div>إجابتك: <strong style="color: ${right ? 'var(--success)' : 'var(--danger)'}; direction: ltr; display: inline-block;">${picked}</strong> ${right ? '✅' : '❌'}</div>
+                    ${!right ? `<div>الإجابة الصحيحة: <strong style="color: var(--success); direction: ltr; display: inline-block;">${q.answer}</strong></div>` : ''}
+                </div>
+            `;
+            reviewList.appendChild(div);
+        });
+
+        const score = Math.round(correct * pointsEach);
+        const banner = document.getElementById('result-banner');
+        const heading = document.getElementById('result-heading');
+
+        if (autoEndedByCheat) {
+            banner.classList.add('low');
+            heading.textContent = "⛔ تم إنهاء الامتحان تلقائياً لمخالفة نظام منع الغش";
+        } else if (score < 20) {
+            banner.classList.add('low');
+            heading.textContent = "انتهى الامتحان النهائي";
+        } else {
+            banner.classList.remove('low');
+            heading.textContent = "🎉 تم تسليم الامتحان النهائي بنجاح";
+        }
+
+        document.getElementById('result-student').textContent = `الطالب: ${studentName} — الصف الأول الثانوي`;
+        document.getElementById('result-score').textContent = `${score} / 40`;
+
+        switchScreen('screen-result');
+        syncScore(studentName, score, autoEndedByCheat);
+    }
+
+    function syncScore(name, score, cheated) {
+        const syncMsg = document.getElementById('sync-msg');
+        const entry = {
+            name,
+            score,
+            maxScore: 40,
+            status: cheated ? "إنهاء تلقائي (غش)" : "مكتمل",
+            cheated,
+            time: new Date().toLocaleString('ar-JO', { dateStyle: 'short', timeStyle: 'short' }),
+            createdAt: Date.now()
+        };
+
+        const localList = JSON.parse(localStorage.getItem('final_functional_eng_results') || '[]');
+        localList.push(entry);
+        localStorage.setItem('final_functional_eng_results', JSON.stringify(localList));
+
+        if (firebaseEnabled && db) {
+            db.ref('final_functional_eng_results').push(entry)
+                .then(() => {
+                    syncMsg.innerHTML = "✅ <strong>تمت مزامنة النتيجة وحفظها في قاعدة البيانات.</strong>";
+                    syncMsg.style.color = "var(--success)";
+                })
+                .catch(() => {
+                    syncMsg.textContent = "⚠️ تعذر الاتصال بالسحابة حالياً، تم الحفظ محلياً.";
+                });
+        } else {
+            syncMsg.textContent = "ℹ️ تم الحفظ محلياً؛ أضف إعدادات Firebase لتفعيل المزامنة السحابية.";
+        }
+    }
+
+    // =========================================================================
+    // 8. لوحة المعلم، مسح المحتوى، وتصدير Excel
+    // =========================================================================
+    function showTeacherDashboard() {
+        switchScreen('screen-teacher');
+        const tbody = document.getElementById('teacher-tbody');
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">⏳ جاري جلب النتائج...</td></tr>';
+
+        if (firebaseEnabled && db) {
+            db.ref('final_functional_eng_results').on('value', (snap) => {
+                const raw = snap.val();
+                teacherRecords = [];
+                if (raw) {
+                    Object.keys(raw).forEach(key => {
+                        teacherRecords.push({ id: key, ...raw[key] });
+                    });
+                    teacherRecords.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                }
+                drawTeacherRows(teacherRecords);
+            });
+        } else {
+            teacherRecords = JSON.parse(localStorage.getItem('final_functional_eng_results') || '[]').reverse();
+            drawTeacherRows(teacherRecords);
+        }
+    }
+
+    function drawTeacherRows(list) {
+        const tbody = document.getElementById('teacher-tbody');
+        if (!list || list.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 18px;">لا توجد نتائج مسجلة بعد.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = '';
+        list.forEach((rec, i) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${i + 1}</td>
+                <td style="font-weight: 700;">${rec.name}</td>
+                <td style="font-weight: 800; color: ${rec.score >= 20 ? 'var(--success)' : 'var(--danger)'};">${rec.score} / 40</td>
+                <td><span class="badge ${rec.cheated ? 'badge-cheat' : 'badge-ok'}">${rec.status}</span></td>
+                <td style="font-size: 0.85rem; color: var(--text-muted);">${rec.time || '-'}</td>
+                <td>${rec.id ? `<button type="button" onclick="removeStudentRecord('${rec.id}')" style="background:none;border:none;color:var(--danger);font-weight:700;cursor:pointer;">حذف</button>` : '-'}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function removeStudentRecord(id) {
+        if (confirm("هل أنت متأكد من حذف هذا السجل؟")) {
+            if (firebaseEnabled && db) {
+                db.ref('final_functional_eng_results/' + id).remove();
+            } else {
+                const updated = teacherRecords.filter(r => r.id !== id);
+                teacherRecords = updated;
+                localStorage.setItem('final_functional_eng_results', JSON.stringify([...updated].reverse()));
+                drawTeacherRows(teacherRecords);
+            }
+        }
+    }
+
+    function clearAllResults() {
+        if (!teacherRecords.length) {
+            alert("قائمة النتائج فارغة بالفعل.");
+            return;
+        }
+
+        const confirmed = confirm("⚠️ هل أنت متأكد من مسح جميع نتائج الطلاب نهائياً من القائمة؟ لا يمكن التراجع عن هذا الإجراء.");
+        if (!confirmed) return;
+
+        teacherRecords = [];
+        localStorage.removeItem('final_functional_eng_results');
+
+        if (firebaseEnabled && db) {
+            db.ref('final_functional_eng_results').remove()
+                .then(() => {
+                    drawTeacherRows([]);
+                    alert("✅ تم مسح جميع النتائج بنجاح.");
+                })
+                .catch(() => {
+                    drawTeacherRows([]);
+                    alert("⚠️ تم مسح النتائج المحلية وتعذر مسح السحابة حالياً.");
+                });
+        } else {
+            drawTeacherRows([]);
+            alert("✅ تم مسح جميع النتائج بنجاح.");
+        }
+    }
+
+    document.getElementById('teacher-search').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        drawTeacherRows(teacherRecords.filter(r => r.name.toLowerCase().includes(q)));
+    });
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+        if (!teacherRecords.length) {
+            alert("لا توجد نتائج لتصديرها.");
+            return;
+        }
+        let csv = "\uFEFFالرقم,اسم الطالب,العلامة من 40,الحالة,وقت التسليم\n";
+        teacherRecords.forEach((r, i) => {
+            csv += `${i + 1},"${r.name}",${r.score},"${r.status}","${r.time || ''}"\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "نتائج_الامتحان_النهائي_الانجليزي_الوظيفي.csv";
+        a.click();
+    });
+</script>
+</body>
+</html>
